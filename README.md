@@ -1,6 +1,6 @@
-# CodeAlpha Fitness Tracker App
+# Fitness Tracker App
 
-A simple and user-friendly Fitness Tracker App built with Flutter as part of the CodeAlpha App Development Internship.
+A simple and user-friendly Fitness Tracker App built with Flutter.
 
 ## 📱 Project Overview
 
@@ -89,13 +89,13 @@ Make sure you have:
 Clone the repository:
 
 ```bash
-git clone https://github.com/nouranagiy/CodeAlpha_FitnessTracker.git
+git clone https://github.com/nouranagiy/FitnessTracker.git
 ```
 
 Open the project:
 
 ```bash
-cd CodeAlpha_FitnessTracker
+cd FitnessTracker
 ```
 
 Install dependencies:
@@ -115,10 +115,6 @@ flutter run
 The application uses the device's pedometer sensor to track steps automatically.
 
 For the best experience, it is recommended to run the application on a physical Android device that supports step counting.
-
-## 🎯 Internship Task
-
-This project was developed as **Task 3: Fitness Tracker App** for the CodeAlpha App Development Internship.
 
 ## 📌 Task Requirements Covered
 
@@ -143,4 +139,4 @@ Information Systems Graduate | Flutter Developer
 
 ## 📄 License
 
-This project was developed for educational and internship purposes.
+This project was developed for educational.
