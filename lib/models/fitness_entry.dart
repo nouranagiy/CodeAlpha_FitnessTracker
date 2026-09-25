@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class FitnessEntry {
   final String id;
   String exerciseType;
@@ -5,6 +7,7 @@ class FitnessEntry {
   int calories;
   int steps;
   DateTime date;
+
   FitnessEntry({
     required this.id,
     required this.exerciseType,
@@ -13,9 +16,9 @@ class FitnessEntry {
     required this.steps,
     required this.date,
   });
-  Map<String, dynamic> toMap() {
+
+  Map<String, dynamic> toFirestore() {
     return {
-      'id': id,
       'exerciseType': exerciseType,
       'duration': duration,
       'calories': calories,
@@ -23,18 +26,18 @@ class FitnessEntry {
       'date': date.toIso8601String(),
     };
   }
-  factory FitnessEntry.fromMap(
-      Map<String, dynamic> map,) {
+
+  factory FitnessEntry.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data() ?? <String, dynamic>{};
     return FitnessEntry(
-      id: map['id'] ?? '',
-      exerciseType:
-      map['exerciseType'] ?? 'Workout',
-      duration: map['duration'] ?? 0,
-      calories: map['calories'] ?? 0,
-      steps: map['steps'] ?? 0,
-      date: DateTime.tryParse(
-        map['date'] ?? '',
-      ) ?? DateTime.now(),
+      id: doc.id,
+      exerciseType: data['exerciseType'] ?? 'Workout',
+      duration: (data['duration'] as num?)?.toInt() ?? 0,
+      calories: (data['calories'] as num?)?.toInt() ?? 0,
+      steps: (data['steps'] as num?)?.toInt() ?? 0,
+      date: DateTime.tryParse(data['date'] ?? '') ?? DateTime.now(),
     );
   }
 }

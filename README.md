@@ -1,142 +1,176 @@
-# Fitness Tracker App
+# FitTrack
 
-A simple and user-friendly Fitness Tracker App built with Flutter.
+A fitness tracking app built with Flutter and Firebase, featuring a custom
+design system, English/Arabic localization, and per-user cloud persistence.
 
-## 📱 Project Overview
+## Features
 
-The Fitness Tracker App is a fitness tracking application that helps users monitor their daily physical activities and track their fitness progress. Users can record activities manually, track steps automatically, monitor calories and workout duration, and review their daily and weekly progress.
+- **Auth** — Splash → Onboarding → Sign Up / Login → Home, with session restore
+- **Cloud data** — profile at `users/{uid}`, activities at `users/{uid}/activities/{activityId}`
+- **Activity log** — add, edit, delete, with real-time history
+- **Tracking** — steps, calories, workout duration, activity detection
+- **Weekly progress** — 7-day chart and daily summaries
+- **Localization** — English / Arabic with RTL
+- **Theming** — light, dark and system modes, persisted
+- **Navigation** — side drawer with active-item highlighting and profile header
 
-## ✨ Features
-
-* Track daily steps
-* Automatic step counting using device sensors
-* Automatic activity detection
-* Add fitness activities manually
-* Select activity type
-* Edit existing activities
-* Delete activities
-* View activity history
-* Track workout duration
-* Track calories burned
-* Daily fitness dashboard
-* Daily progress indicators
-* Weekly progress tracking
-* Weekly activity summary
-* Daily steps chart
-* Local data storage
-* Light Mode and Dark Mode
-* Clean and responsive user interface
-
-## 🏃 Activity Types
-
-The app supports different fitness activities:
-
-* Walking
-* Running
-* Cycling
-* Gym
-* Swimming
-* Yoga
-* Other
-
-## 🛠️ Technologies Used
-
-* Flutter
-* Dart
-* Material Design
-* SharedPreferences
-* Pedometer
-* UUID
-* StatefulWidget
-* Navigation
-* Custom Widgets
-
-## 📂 Project Structure
-
-```text
-lib/
-├── models/
-│   └── fitness_entry.dart
-│
-├── screens/
-│   ├── home_screen.dart
-│   ├── add_activity_screen.dart
-│   ├── edit_activity_screen.dart
-│   ├── activity_history_screen.dart
-│   └── weekly_progress_screen.dart
-│
-├── services/
-│   ├── fitness_storage.dart
-│   ├── step_counter_service.dart
-│   └── activity_recognition_service.dart
-│
-└── main.dart
-```
-
-## 🚀 How to Run
-
-### Prerequisites
-
-Make sure you have:
-
-* Flutter SDK installed
-* Dart SDK
-* Android Studio or Visual Studio Code
-* An Android emulator or physical Android device
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/nouranagiy/FitnessTracker.git
-```
-
-Open the project:
-
-```bash
-cd FitnessTracker
-```
-
-Install dependencies:
+## Getting started
 
 ```bash
 flutter pub get
-```
-
-Run the application:
-
-```bash
+flutter gen-l10n
 flutter run
 ```
 
-## 📱 Automatic Step Counting
+Quality checks:
 
-The application uses the device's pedometer sensor to track steps automatically.
+```bash
+flutter analyze
+flutter test
+```
 
-For the best experience, it is recommended to run the application on a physical Android device that supports step counting.
+## Project structure
 
-## 📌 Task Requirements Covered
+```
+lib/
+├── main.dart
+├── app.dart
+├── core/
+│   ├── constants/
+│   ├── localization/
+│   ├── providers/
+│   ├── router/
+│   ├── theme/
+│   └── utils/
+├── features/
+│   ├── activity/
+│   │   ├── data/repositories/
+│   │   └── presentation/
+│   │       └── widgets/
+│   ├── auth/
+│   │   ├── data/
+│   │   └── presentation/
+│   │       └── widgets/
+│   ├── home/
+│   │   └── presentation/
+│   │       └── widgets/
+│   └── profile/
+│       └── data/
+├── models/
+├── services/
+└── widgets/
+    └── navigation/
+```
 
-* Track daily fitness activities
-* Track steps
-* Track workouts
-* Track calories burned
-* Add and log fitness data manually
-* Daily progress dashboard
-* Weekly progress summary
-* Visual progress chart
-* Local data storage
-* Simple and user-friendly interface
+| Area | Responsibility |
+| --- | --- |
+| `main.dart` | Bootstrap: bindings, Firebase init, `runApp` |
+| `app.dart` | `MaterialApp` configuration |
+| `core/constants/` | Design tokens: colors, spacing, radii, shadows, fonts, type scale |
+| `core/theme/` | Color schemes, component themes, `ThemeData` assembly |
+| `core/providers/` | App-wide provider wiring |
+| `core/router/` | Named routes |
+| `core/localization/` | Locale provider |
+| `core/utils/` | Exercise type helpers |
+| `features/activity/data/repositories/` | `ActivityRepository` — Firestore CRUD |
+| `features/activity/presentation/` | Add, edit, history and weekly progress screens |
+| `features/auth/data/` | `AuthService` |
+| `features/auth/presentation/` | Splash, onboarding, login, sign up |
+| `features/home/presentation/` | Home and settings |
+| `features/profile/data/` | `UserModel`, `ProfileProvider` |
+| `models/` | `FitnessEntry` |
+| `services/` | Step counter, activity recognition |
+| `widgets/` | Shared components and the navigation drawer |
 
-Additional features were implemented to improve the fitness tracking experience, including automatic step counting, activity detection, activity history, editing and deleting activities, activity types, and dark mode.
+State management uses `provider`. Screens hold no Firestore logic; all
+persistence goes through `AuthService` and `ActivityRepository`.
 
-## 👩‍💻 Developer
+## Design system
 
-**Nora Nagy**
+Every color, size, radius and shadow is a token in
+`lib/core/constants/app_constants.dart`, referenced by all screens and shared
+components — no hardcoded values.
 
-Information Systems Graduate | Flutter Developer
+- **Palette** — Coral `#E8503F` primary, Gold `#C4841D` secondary,
+  Rose `#D9538A` tertiary, with semantic success, warning and error colors,
+  over warm stone neutrals. Light and dark schemes are defined explicitly in
+  `core/theme/app_color_schemes.dart`.
+- **Typography** — **Inter** for Latin, **Cairo** for Arabic. Both are bundled
+  in `assets/fonts/` and declared under `fonts:` in `pubspec.yaml`, so text
+  renders correctly offline and on first paint with no network request.
+- **Shape** — one radius scale (8 / 12 / 16 / 20 / 24 / pill).
+- **Elevation** — soft multi-layer shadows via `AppShadows`.
+- **Spacing** — 4pt rhythm via `AppSpacing`, with semantic values such as
+  `screenPadding`, `sectionGap` and `cardPadding`.
 
-## 📄 License
+## Firebase setup
 
-This project was developed for educational.
+The app targets Firebase project `fittrack-728fa`
+(`android/app/google-services.json`, `lib/firebase_options.dart`, `.firebaserc`).
+
+1. Enable **Authentication → Email/Password**.
+2. Create the Firestore database.
+3. Publish `firestore.rules` to that project.
+
+### Data model
+
+| Path | Contents |
+| --- | --- |
+| `users/{uid}` | `uid`, `name`, `email`, `createdAt` |
+| `users/{uid}/activities/{activityId}` | `exerciseType`, `duration`, `calories`, `steps`, `date`, `createdAt` |
+
+Passwords are only ever handled by Firebase Auth and are never written to
+Firestore.
+
+### Security rules
+
+Each signed-in user can access only their own documents:
+
+```text
+match /users/{userId} {
+  allow read, write: if request.auth != null
+                     && request.auth.uid == userId;
+
+  match /activities/{activityId} {
+    allow read, write: if request.auth != null
+                       && request.auth.uid == userId;
+  }
+}
+```
+
+Publish with the Firebase CLI:
+
+```bash
+npm install -g firebase-tools
+firebase login
+firebase use fittrack-728fa
+firebase deploy --only firestore:rules
+```
+
+Or paste the contents of `firestore.rules` into
+**Firestore Database → Rules → Publish** in the Firebase console.
+
+Until the rules are published, Firestore reads and writes fail with
+`PERMISSION_DENIED`.
+
+## Localization
+
+Strings live in `l10n/app_en.arb` and `l10n/app_ar.arb` and are generated with
+`flutter gen-l10n` into `lib/generated/`. Add a key to both files, then re-run
+the generator. The locale is switchable in Settings and persisted.
+
+## Step counter
+
+Step counting uses the `pedometer` package. Android emulators usually have no
+step-counter sensor; the app detects this and shows a localized
+"Step counter unavailable" notice instead of an error, and continues to work
+using manually logged activities. Physical devices with the sensor are tracked
+automatically.
+
+## Tests
+
+`test/widget_test.dart` covers the shared presentation layer, which has no
+Firebase dependency: the drawer scaffold, the activity form, and the stat,
+progress, badge, section and empty-state components. Screens that build an
+`AuthService` or `ActivityRepository` require a live Firebase app and are
+verified on device.

@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase deploy config (local only, contains project-specific ids)
+firebase.json
+firestore.rules
